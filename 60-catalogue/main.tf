@@ -11,26 +11,28 @@ resource "aws_instance" "catalogue" {
     )
 }
 
-resource "terraform_data" "catalogue_delete" {
+resource "terraform_data" "bootstrap" {
   triggers_replace = [
     aws_instance.catalogue.id
   ]
-  depends_on = [ aws_autoscaling_policy.catalogue ]
 
-  # connection {
-  #   type        = "ssh"
-  #   user        = "ec2-user"
-  #   password = "DevOps321"
-  #   host        = aws_instance.catalogue.private_ip
-  # }
+  connection {
+    type        = "ssh"
+    user        = "ec2-user"
+    password = "DevOps321"
+    host        = aws_instance.catalogue.private_ip
+  }
 
-  # provisioner "file" {
-  #   source      = "${path.module}/bootstrap.sh"
-  #   destination = "/tmp/bootstrap.sh"
-  # }
+  provisioner "file" {
+    source      = "${path.module}/bootstrap.sh"
+    destination = "/tmp/bootstrap.sh"
+  }
 
-  provisioner "local-exec" {
-    command = "aws ec2 terminate-instances --instance-ids ${aws_instance.catalogue.id}"
+  provisioner "remote-exec" {
+    inline = [ 
+      "chmod +x /tmp/bootstrap.sh",
+      "sudo sh /tmp/bootstrap.sh catalogue ${var.environment} ${var.app_version}"
+     ]
   }
 }
 
@@ -180,6 +182,16 @@ resource "aws_lb_listener_rule" "catalogue" {
   }
 }
 
+# delete stopped instance
+resource "terraform_data" "catalogue_delete" {
+  triggers_replace = [
+    aws_instance.catalogue.id
+  ]
+  depends_on = [aws_autoscaling_policy.catalogue]
 
+  provisioner "local-exec" {
+    command = "aws ec2 terminate-instances --instance-ids ${aws_instance.catalogue.id}"
+  }
+}
 
 
