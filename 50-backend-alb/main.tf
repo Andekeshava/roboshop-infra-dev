@@ -16,11 +16,11 @@ resource "aws_lb" "backend" {
 }
 
 resource "aws_lb_listener" "http" {
-  load_balancer_arn = aws_lb.http.arn
+  load_balancer_arn = aws_lb.backend.arn
   port              = "80"
   protocol          = "HTTP"
 
-  # Default rule weill be created
+  # Default rule will be created
   default_action {
     type = "fixed-response"
 

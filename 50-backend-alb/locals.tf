@@ -9,5 +9,4 @@ locals {
     terraform   = true
     Name        = "${var.project}-${var.environment}-backend-alb"
   }
-  account_id = data.aws_caller_identity.current.account_id
 }
