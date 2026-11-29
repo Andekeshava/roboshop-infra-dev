@@ -11,7 +11,6 @@ locals {
     terraform   = true
     Name        = "${var.project}-${var.environment}-mongodb"
   }
-  account_id = data.aws_caller_identity.current.account_id
   vpc_id = data.aws_ssm_parameter.vpc_id.value
   backend_alb_listener_arn = data.aws_ssm_parameter.backend_alb_listener_arn.value
 }
