@@ -162,7 +162,7 @@ resource "aws_autoscaling_policy" "catalogue" {
 
     target_value = 75.0
   }
-  cooldown                   = 120 
+  #cooldown                   = 120 
 }
 
 # load Balancer listner rules
