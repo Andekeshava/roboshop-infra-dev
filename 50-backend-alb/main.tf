@@ -1,5 +1,5 @@
 resource "aws_lb" "backend" {
-  name               = "{local.common_name}-backend"
+  name               = "${local.common_name}-backend"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [local.backend-alb_sg_id]
