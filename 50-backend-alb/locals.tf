@@ -7,6 +7,5 @@ locals {
     project     = var.project
     environment = var.environment
     terraform   = true
-    Name        = "${var.project}-${var.environment}-backend-alb"
   }
 }

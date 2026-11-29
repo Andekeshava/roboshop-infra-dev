@@ -9,7 +9,6 @@ locals {
     project     = var.project
     environment = var.environment
     terraform   = true
-    Name        = "${var.project}-${var.environment}-mongodb"
   }
   vpc_id = data.aws_ssm_parameter.vpc_id.value
   backend_alb_listener_arn = data.aws_ssm_parameter.backend_alb_listener_arn.value
