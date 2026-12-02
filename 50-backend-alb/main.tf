@@ -1,8 +1,8 @@
 resource "aws_lb" "backend" {
   name               = "${local.common_name}-backend"
-  internal           = false
+  internal           = true
   load_balancer_type = "application"
-  security_groups    = [local.backend-alb_sg_id]
+  security_groups    = [local.backend_alb_sg_id]
   subnets            = local.private_subnet_ids
 
   enable_deletion_protection = false #should be true in real time. But hear we are removing after practice so keeping as false.
