@@ -1,5 +1,6 @@
 # 1. CloudFront Distribution with ALB Origin
 resource "aws_cloudfront_distribution" "alb" {
+  aliases = ["${var.project}-cdn.${var.domain_name}"]
   enabled         = true
   comment         = "CloudFront distribution for ALB"
 
